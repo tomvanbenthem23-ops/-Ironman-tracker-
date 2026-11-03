@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authToken, COOKIE_NAME } from '@/lib/auth';
 
-// zonder inloggen bereikbaar: het inlogscherm, de privacyverklaring en de iconen
+// zonder inloggen bereikbaar: het inlogscherm, de privacyverklaring, de iconen
+// en de agenda-feed — die heeft een eigen sleutel in de link, want een
+// agenda-app stuurt geen cookie mee (zie app/api/calendar)
 const PUBLIC_PATHS = [
   '/login',
   '/api/login',
+  '/api/calendar',
   '/privacy',
   '/favicon',
   '/apple-touch-icon',

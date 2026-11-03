@@ -32,6 +32,7 @@ is genoeg (sectie 2 van de prompt).
 | `POST /api/state` | `{workout}` · `{deleteWorkout}` · `{weekly}` · `{garmin}` · `{settings}` · `{weekFlag}` |
 | `POST /api/sync` | Garmin-data ophalen via intervals.icu (activiteiten met intervallen, VO2max, rusthartslag, gewicht, hartslagzones). Ook dagelijks via Vercel Cron. |
 | `POST /api/login` | Zet het cookie. `DELETE` logt uit. |
+| `GET /api/calendar/<persoon>.ics?key=…` | Agenda-feed (iCalendar) om op te abonneren. Staat buiten het inlogscherm; de sleutel `IM_CALENDAR_KEY` zit in de link. Alleen lezen. |
 
 ## Lokaal draaien
 

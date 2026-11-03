@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     'Welke gegevens de trainingstracker van Tom en Quirijn opslaat, waar ze staan, hoe lang, welke rechten je hebt en hoe je die uitoefent.'
 };
 
-const UPDATED = '9 oktober 2026';
+const UPDATED = '3 november 2026';
 
 /**
  * Privacyverklaring. Beschrijft alleen wat de code echt doet: zie lib/db.ts
@@ -148,6 +148,29 @@ export default function PrivacyPage() {
               </tbody>
             </table>
           </div>
+
+          <h2>Agenda-koppeling</h2>
+          <p>
+            Je kunt je trainingen in de Agenda-app van je telefoon zetten met
+            een abonnementskalender. De link daarvoor bevat een geheime sleutel
+            en staat achter het inlogscherm, op{' '}
+            <Link
+              href="/agenda-koppelen"
+              className="underline underline-offset-2"
+            >
+              Agenda koppelen
+            </Link>
+            . Wie die link heeft kan de trainingen van die persoon lezen —
+            naam, datum, voorschrift en wat er is afgevinkt — zonder het
+            gedeelde wachtwoord. Deel hem dus niet. De feed is alleen te lezen
+            en bevat geen hartslagzones, gewicht of weektellers.
+          </p>
+          <p>
+            Abonneer je erop, dan haalt je telefoon (en bij een iPhone ook
+            iCloud) die gegevens zelf op en bewaart ze in je agenda. Verander de
+            sleutel in de instellingen van de hosting en alle bestaande links
+            stoppen met werken.
+          </p>
 
           <h2>Waar de gegevens staan</h2>
           <ul>

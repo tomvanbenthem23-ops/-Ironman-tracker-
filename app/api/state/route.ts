@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db, workouts, weekly, garmin, personSettings, weekFlags } from '@/lib/db';
 import { eq } from 'drizzle-orm';
-import { rowToWorkout, workoutToRow } from '@/lib/rows';
-import { icuCreds } from '@/lib/icu';
-import { PERSONS } from '@/lib/config';
+import { workoutToRow } from '@/lib/rows';
+import { loadState } from '@/lib/load-state';
 
 export const dynamic = 'force-dynamic';
 export const preferredRegion = 'fra1'; // Frankfurt: naast de Neon-database
@@ -11,51 +10,7 @@ export const preferredRegion = 'fra1'; // Frankfurt: naast de Neon-database
 /** Hele state ophalen, in de vorm van sectie 5 van de spec. */
 export async function GET() {
   try {
-    const [wRows, weekRows, garminRows, settingRows, flagRows] = await Promise.all([
-      db.select().from(workouts),
-      db.select().from(weekly),
-      db.select().from(garmin),
-      db.select().from(personSettings),
-      db.select().from(weekFlags)
-    ]);
-
-    const state: any = {
-      version: 2,
-      updatedAt: new Date().toISOString(),
-      workouts: {},
-      weekly: {},
-      garmin: {},
-      settings: {},
-      weekFlags: {},
-      // wie een intervals.icu-koppeling heeft (alleen ja/nee, nooit de sleutel)
-      integrations: Object.fromEntries(PERSONS.map((p) => [p, !!icuCreds(p)]))
-    };
-    for (const r of wRows) state.workouts[r.id] = rowToWorkout(r);
-    for (const r of weekRows) {
-      (state.weekly[r.person] ||= {})[r.week] = {
-        rek: r.rek,
-        zuipen: r.zuipen,
-        geneukt: r.geneukt
-      };
-    }
-    for (const r of garminRows) {
-      (state.garmin[r.person] ||= {})[r.week] = { vo2: r.vo2, rhr: r.rhr, gewicht: r.gewicht };
-    }
-    for (const r of settingRows) {
-      state.settings[r.person] = {
-        z2Low: r.z2Low,
-        z2High: r.z2High,
-        maxHr: r.maxHr,
-        lthr: r.lthr,
-        ftp: r.ftp,
-        ftpSource: r.ftpSource,
-        z2Source: r.z2Source,
-        lastSync: r.lastSync ? r.lastSync.toISOString() : null
-      };
-    }
-    for (const r of flagRows) state.weekFlags[r.week] = r.kind;
-
-    return NextResponse.json({ data: state });
+    return NextResponse.json({ data: await loadState() });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : String(e) },

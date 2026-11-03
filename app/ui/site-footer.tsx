@@ -11,6 +11,13 @@ export function SiteFooter() {
     <footer className="mt-auto px-6 py-5 text-[.78rem] text-im-muted">
       © {new Date().getFullYear()} Tom &amp; Quirijn ·{' '}
       <Link
+        href="/agenda-koppelen"
+        className="underline underline-offset-2 hover:text-im-ink"
+      >
+        Agenda koppelen
+      </Link>{' '}
+      ·{' '}
+      <Link
         href="/privacy"
         className="underline underline-offset-2 hover:text-im-ink"
       >
