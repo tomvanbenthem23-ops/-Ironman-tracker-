@@ -190,12 +190,19 @@ describe('inferKind', () => {
 
 describe('paletteTypeFor', () => {
   it('kiest het type van de fase', () => {
-    expect(paletteTypeFor('run', 'long', '2026-10-10', 90)).toBe('lange_run');
-    expect(paletteTypeFor('run', 'easy', '2026-10-10', 40)).toBe('korte_run');
-    expect(paletteTypeFor('run', 'easy', '2027-01-10', 40)).toBe('easy_run');
-    expect(paletteTypeFor('fiets', 'endurance', '2026-10-10', 120)).toBe('lange_fiets');
-    expect(paletteTypeFor('fiets', 'endurance', '2027-02-10', 150)).toBe('bike150');
-    expect(paletteTypeFor('zwem', 'sets', '2027-02-10', 40)).toBe('swim_int');
+    expect(paletteTypeFor('run', 'long', '2026-10-10', 90, 'quirijn')).toBe('lange_run');
+    expect(paletteTypeFor('run', 'easy', '2026-10-10', 40, 'quirijn')).toBe('korte_run');
+    expect(paletteTypeFor('run', 'easy', '2027-01-10', 40, 'quirijn')).toBe('easy_run');
+    expect(paletteTypeFor('fiets', 'endurance', '2026-10-10', 120, 'quirijn')).toBe('lange_fiets');
+    expect(paletteTypeFor('fiets', 'endurance', '2027-02-10', 150, 'tom')).toBe('bike150');
+    expect(paletteTypeFor('zwem', 'sets', '2027-02-10', 40, 'tom')).toBe('swim_int');
+  });
+
+  it('begint fase 2 voor Tom pas op maandag 11 januari', () => {
+    expect(paletteTypeFor('run', 'easy', '2027-01-10', 40, 'tom')).toBe('korte_run');
+    expect(paletteTypeFor('run', 'easy', '2027-01-11', 40, 'tom')).toBe('easy_run');
+    expect(paletteTypeFor('zwem', 'sets', '2027-01-05', 40, 'tom')).toBe('zwem');
+    expect(paletteTypeFor('zwem', 'sets', '2027-01-05', 40, 'quirijn')).toBe('swim_int');
   });
 });
 

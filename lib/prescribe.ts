@@ -1,10 +1,10 @@
 import {
   BLOCK_START,
   GOAL_SPLITS,
-  PHASE2_FROM,
   RACE_DIST,
   RACE_WEEK,
-  TAPER_WEEK
+  TAPER_WEEK,
+  isPhase2
 } from './config';
 import {
   addDays,
@@ -162,7 +162,7 @@ export function prescribe(state: State, w: Workout): Prescription | null {
   const f = progress(w.date);
   const a = anchors(state, w.person, w.date);
   const scale = WEEK_SCALE[wk];
-  const phase2 = fromIso(w.date) >= PHASE2_FROM;
+  const phase2 = isPhase2(w.person, w.date);
 
   if (cat === 'run') {
     if (kind === 'long') return longRun(state, w, a, wk, step, phase2);

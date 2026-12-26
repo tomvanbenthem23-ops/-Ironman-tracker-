@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GOAL_SPLITS } from './config';
+import { GOAL_SPLITS, isPhase2 } from './config';
 import { anchors, maxHrOf, runThreshold, windPenaltyKmh, zone2 } from './fitness';
 import {
   buildStep,
@@ -67,6 +67,22 @@ describe('weekritme 3:1', () => {
 });
 
 /* ================= sub-5 ================= */
+
+describe('fase 2', () => {
+  it('Tom: 12 weken vanaf 11 januari, daarna twee weken rust (taper + raceweek)', () => {
+    expect(isPhase2('tom', '2027-01-10')).toBe(false);
+    expect(isPhase2('tom', '2027-01-11')).toBe(true);
+    expect(isPhase2('quirijn', '2027-01-01')).toBe(true);
+    expect(isPhase2('quirijn', '2026-12-31')).toBe(false);
+    // 12 weken fase 2: 11 jan t/m 4 april zijn gewone weken (opbouw of rust)
+    for (let i = 0; i < 12; i++) {
+      const d = new Date(2027, 0, 11 + 7 * i);
+      expect(['build', 'rest']).toContain(defaultWeekKind(d));
+    }
+    expect(defaultWeekKind('2027-04-05')).toBe('taper');
+    expect(defaultWeekKind('2027-04-12')).toBe('race');
+  });
+});
 
 describe('wat sub-5 vraagt', () => {
   it('telt op tot precies 5 uur', () => {

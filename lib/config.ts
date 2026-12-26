@@ -64,7 +64,24 @@ export const MONTH_NAMES = [
 ];
 export const DAY_NAMES = ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'];
 
-export const PHASE2_FROM = new Date(2027, 0, 1);  // palet schakelt om
+/**
+ * Eerste dag van fase 2, per persoon: palet, voorschriften en weekadvies
+ * schakelen hier om. Tom begint op maandag 11 januari: 12 weken fase 2 t/m
+ * zondag 4 april, daarna twee weken rust richting de race (taper vanaf
+ * 5 april, raceweek vanaf 12 april).
+ */
+export const PHASE2_FROM: Record<Person, Date> = {
+  tom: new Date(2027, 0, 11),
+  quirijn: new Date(2027, 0, 1)
+};
+
+/** Valt deze dag voor deze persoon in fase 2? Datum als Date of 'YYYY-MM-DD'. */
+export function isPhase2(person: Person, date: Date | string): boolean {
+  // zelfde parsing als fromIso (calc.ts importeert config, dus niet andersom)
+  const [y, m, dd] = typeof date === 'string' ? date.split('-').map(Number) : [];
+  const d = typeof date === 'string' ? new Date(y, m - 1, dd) : date;
+  return +d >= +PHASE2_FROM[person];
+}
 export const PANDA_START = new Date(2026, 7, 31); // eerste week die telt
 
 export const SEPT_FROM = '2026-09-01';

@@ -1,5 +1,5 @@
-import { PHASE2_FROM, TYPES } from './config';
-import { fromIso, kindOf, mondayOf, iso, uid } from './calc';
+import { TYPES, isPhase2 } from './config';
+import { kindOf, mondayOf, iso, uid } from './calc';
 import type { Block, Discipline, GarminRec, Kind, Person, Stats, Wind, Workout } from './types';
 
 /**
@@ -429,8 +429,14 @@ export function inferKind(
 }
 
 /** Welk palettype een nieuwe, niet-geplande sessie krijgt. */
-export function paletteTypeFor(cat: Discipline, kind: Kind, date: string, movingMin: number): string {
-  const phase2 = fromIso(date) >= PHASE2_FROM;
+export function paletteTypeFor(
+  cat: Discipline,
+  kind: Kind,
+  date: string,
+  movingMin: number,
+  person: Person
+): string {
+  const phase2 = isPhase2(person, date);
   if (cat === 'run') {
     if (!phase2) return kind === 'long' ? 'lange_run' : 'korte_run';
     return kind === 'long' ? 'long_run' : kind === 'easy' ? 'easy_run' : 'interval_run';
@@ -625,7 +631,7 @@ export function matchActivities(
     out.upserts.push({
       id: 'icu' + uid(),
       person,
-      type: paletteTypeFor(cat, kind, date, (act.moving_time ?? 0) / 60),
+      type: paletteTypeFor(cat, kind, date, (act.moving_time ?? 0) / 60, person),
       date,
       stats,
       kind,

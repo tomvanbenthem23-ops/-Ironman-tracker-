@@ -104,7 +104,7 @@ Rules that must hold:
 
 ## 6. Training types & key dates — fixed configuration
 
-**Two schedule phases.** Phase 1 (September–December 2026) is the build-up with 7 training types. Phase 2 (January–April 2027) is the harder schedule with 11 types. The palette shows only the types belonging to the phase of the month currently being viewed. Both sets remain valid forever — a session logged in phase 1 keeps its type when viewed later.
+**Two schedule phases.** Phase 1 (September–December 2026) is the build-up with 7 training types. Phase 2 (January–April 2027; for Tom from Monday 11 January, 12 weeks, then taper and race week) is the harder schedule with 11 types. The palette shows only the types belonging to the phase of the month currently being viewed. Both sets remain valid forever — a session logged in phase 1 keeps its type when viewed later.
 
 The `goal` column is legacy (see the 5:00 split below). Paces are decimal minutes (5.25 = 5:15); bike values km/h.
 
@@ -151,7 +151,7 @@ The `goal` column is legacy (see the 5:00 split below). Paces are decimal minute
 | `BLOCK_START` | 5 October 2026 | Monday of build week 1; the 3:1 rhythm counts from here |
 | `TAPER_WEEK` | 5 April 2027 | taper week |
 | `RACE_WEEK` | 12 April 2027 | race week |
-| `PHASE2_FROM` | 1 January 2027 | palette switches to the phase-2 types |
+| `PHASE2_FROM` | per person: Quirijn 1 January 2027, Tom Monday 11 January 2027 | palette, prescriptions, week advice and new synced sessions switch to phase 2 (`isPhase2(person, date)`). Tom's phase 2 is 12 weeks (11 Jan – 4 Apr), followed by two rest weeks: taper and race week |
 | `PANDA_START` | 31 August 2026 | Monday of the first week that counts for the panda score |
 
 **Explainer text** for the collapsible `🎯 Hoe werken de voorschriften?` in the agenda sidebar (Dutch, shown verbatim):
@@ -177,7 +177,7 @@ and the collapsible `🎯 Hoe werken de voorschriften?` block from section 6.
 **Context banner**, depending on the month being viewed:
 - September 2026 → `🔥 Warm-up maand.` Vul bij elke training je tijden in — hieruit leest de tracker jullie startfitheid. Vanaf oktober krijgt elke training een voorschrift.
 - October–December 2026 → `🎯 Opbouw.` Elke training krijgt een voorschrift: hoe ver, hoe hard of in welke hartslag, en de opbouw — uit jullie huidige fitheid, richting wat sub-5 vraagt. Long runs altijd in zone 2. Elke vierde week is een rustweek. Na afloop: groene stip = gehaald.
-- Any month in 2027 → `💪 Fase 2 — het echte werk.` Het palet is opgeschroefd: langere ritten, interval in elke discipline. De voorschriften bouwen door op jullie fitheid van dat moment; vanaf 5 april begint de taper.
+- Any month in 2027 → `💪 Fase 2 — het echte werk.` Het palet is opgeschroefd: langere ritten, interval in elke discipline. De voorschriften bouwen door op jullie fitheid van dat moment; vanaf 5 april twee weken rust richting de race: taper en raceweek. In the month where the viewed person's phase 2 starts after the 1st (Tom, January), insert after the bold title: `Voor Tom begint fase 2 op maandag 11 januari: 12 weken, tot dan loopt de opbouw door.` A month counts as phase 2 for the palette when the person's phase 2 has started by its last day.
 
 Three visually distinct treatments: warm-up = amber, build = green, phase 2 = red.
 

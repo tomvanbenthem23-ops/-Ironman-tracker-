@@ -1,4 +1,4 @@
-import { BLOCK_START, DEFAULT_KIND, PHASE2_FROM, TYPES } from './config';
+import { BLOCK_START, DEFAULT_KIND, TYPES, isPhase2 } from './config';
 import { addDays, catOf, fmtPace, fromIso, iso, kindOf, weekKeyOf } from './calc';
 import { anchors, readiness } from './fitness';
 import { goalView, RATES } from './goal';
@@ -162,7 +162,7 @@ function computeAdvice(state: State, person: Person, monday: string): WeekAdvice
 
   const wk = weekKind(state, mon);
   const step = buildStep(state, mon);
-  const phase2 = mon >= PHASE2_FROM;
+  const phase2 = isPhase2(person, mon);
   const a = anchors(state, person, monday);
   const r = readiness(state, person, monday);
   const g = goalView(state, person, monday);
@@ -334,7 +334,7 @@ function tipsOf(wk: WeekKind, phase2: boolean, r: ReturnType<typeof readiness>):
 function summaryOf(state: State, person: Person, mon: Date, c: Cat, kind: Kind): string | null {
   const minutes = kind === 'endurance' ? 100 : 60;
   const date = iso(addDays(mon, 5));
-  const type = paletteTypeFor(c, kind, date, minutes);
+  const type = paletteTypeFor(c, kind, date, minutes, person);
   const p = prescribe(state, { id: `advies-${c}-${kind}`, person, type, date, kind, stats: {} });
   return p?.summary ?? null;
 }

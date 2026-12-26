@@ -8,10 +8,10 @@ import {
   useSensor,
   useSensors
 } from '@dnd-kit/core';
-import { MONTHS, MONTH_NAMES, NAMES, PERSONS, TYPES } from '@/lib/config';
+import { MONTHS, MONTH_NAMES, NAMES, PERSONS, PHASE2_FROM, TYPES, isPhase2 } from '@/lib/config';
 import { derivedSpeed, fmtKmh, fmtPace, pad } from '@/lib/calc';
 import { useStore } from '@/lib/store';
-import type { Workout } from '@/lib/types';
+import type { Person, Workout } from '@/lib/types';
 import { Palette } from './palette';
 import { Calendar } from './calendar';
 import { WorkoutModal } from './workout-modal';
@@ -28,7 +28,8 @@ export function Agenda({
   const [openId, setOpenId] = useState<string | null>(null);
 
   const [year, month] = MONTHS[monthIdx];
-  const phase: 1 | 2 = year >= 2027 ? 2 : 1;
+  // een maand is fase 2 als die fase er vóór het eind van de maand begint
+  const phase: 1 | 2 = isPhase2(person, new Date(year, month + 1, 0)) ? 2 : 1;
 
   // slepen pas na 6px, anders slikt de sensor gewone tikjes op
   const sensors = useSensors(
@@ -72,7 +73,7 @@ export function Agenda({
 
   return (
     <DndContext sensors={sensors} onDragEnd={onDragEnd}>
-      <Banner year={year} month={month} />
+      <Banner year={year} month={month} person={person} />
 
       <main className="flex items-start gap-4 px-6 pb-10 pt-4">
         <aside className="sticky top-3 w-[215px] shrink-0">
@@ -122,7 +123,7 @@ export function Agenda({
 
 /* ================= banner ================= */
 
-function Banner({ year, month }: { year: number; month: number }) {
+function Banner({ year, month, person }: { year: number; month: number; person: Person }) {
   let cls = 'border-[#e8d48a] bg-[#fff7e0] text-[#7a5c00]';
   let body: React.ReactNode = null;
 
@@ -136,11 +137,23 @@ function Banner({ year, month }: { year: number; month: number }) {
     );
   } else if (year >= 2027) {
     cls = 'border-[#e8a09a] bg-[#fde9e7] text-[#8a2a20]';
+    const start = PHASE2_FROM[person];
+    // alleen in de maand waarin de fase midden in de maand begint
+    const lateStart =
+      start.getFullYear() === year && start.getMonth() === month && start.getDate() > 1;
     body = (
       <>
-        💪 <b>Fase 2 — het echte werk.</b> Het palet is opgeschroefd: langere
-        ritten, interval in elke discipline. De voorschriften bouwen door op
-        jullie fitheid van dat moment; vanaf 5 april begint de taper.
+        💪 <b>Fase 2 — het echte werk.</b>
+        {lateStart && (
+          <>
+            {' '}
+            Voor {NAMES[person]} begint fase 2 op maandag {start.getDate()}{' '}
+            {MONTH_NAMES[month]}: 12 weken, tot dan loopt de opbouw door.
+          </>
+        )}{' '}
+        Het palet is opgeschroefd: langere ritten, interval in elke discipline.
+        De voorschriften bouwen door op jullie fitheid van dat moment; vanaf
+        5 april twee weken rust richting de race: taper en raceweek.
       </>
     );
   } else if (new Date(year, month, 1) >= new Date(2026, 9, 1)) {
